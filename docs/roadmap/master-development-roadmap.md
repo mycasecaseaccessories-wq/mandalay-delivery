@@ -248,6 +248,31 @@ Acceptance:
 - No secrets are present in the public repository or client bundle.
 - Scale tests meet agreed operational response-time and reliability targets.
 
+## Phase 1 live implementation update (2026-12-12)
+
+The following database/backend components have now been implemented in the Supabase project and committed as migrations:
+- Two-party pickup handover: assigned rider QR scan plus owning shop confirmation are both required before custody moves from merchant to rider.
+- Manifest-scoped QR token resolution through `parcel_labels.qr_token`.
+- Idempotent scan and shop-confirmation replay handling.
+- Rider discrepancy reporting for missing, extra, damaged, and wrong parcels.
+- Custody transition RPCs for sorting receipt/completion, sorting-to-rider handover offer, rider acceptance, out-for-delivery, delivered, failed, return-to-sorting, return-to-merchant, and custody disputes.
+- Direct authenticated INSERT is revoked for custody events, handover confirmations, and pickup discrepancies; validated RPCs perform these writes.
+- Handover state is RLS-protected with a consolidated read policy.
+
+Verification so far:
+- Four public RPCs plus the manifest-scoped QR scan entry point are installed.
+- Security-contract SQL assertions pass, including unauthenticated-call rejection and direct-write privilege checks.
+- Supabase security/performance/health checks complete; 17 existing performance warnings remain on other operational tables.
+
+Still required before Phase 1 can be marked complete:
+- Authenticated end-to-end tests with separate merchant, rider, sorting-staff, and operator identities.
+- Concurrency tests for simultaneous scan/confirmation and competing custody transitions.
+- Full missing/extra/damaged/wrong parcel scenario tests.
+- Delivery proof integration and operational UI integration.
+- Review/fix any issues found by those tests.
+
+The project currently has no Auth users, business, merchant, rider, parcel, or manifest records. No live or fabricated pilot identities have been created. Do not onboard production users until Phase 1 security and workflow acceptance tests pass.
+
 ## Existing foundation — status snapshot
 
 The separate Supabase project `mandalay-delivery` already has eight recorded migrations, baseline PostGIS/schema foundations, merchant/rider/manifest/custody tables, role-scoped RLS foundations, immutable custody-event triggers, and a security-invoker current-custody view.
