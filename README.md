@@ -58,6 +58,8 @@ Still incomplete in Phase 1:
 - Full concurrency, rollback, cross-tenant, and retry integration tests.
 - Frontend scan and confirmation workflows.
 
+Current test-data state: the project has no Auth users, delivery business, merchants, riders, parcels, or manifests yet. No real or fabricated pilot accounts have been created.
+
 Do not mark Phase 1 complete or onboard live users until the remaining items and real-role tests pass.
 
 ## Current implementation status
