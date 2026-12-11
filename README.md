@@ -29,6 +29,35 @@ A multi-tenant, city-wide delivery platform for Mandalay, Myanmar.
 
 The complete merged scope and phase-by-phase acceptance criteria are maintained in [docs/roadmap/master-development-roadmap.md](docs/roadmap/master-development-roadmap.md). This is the single source of truth for the full platform scope.
 
+## Phase 1 implementation progress
+
+Pickup handover transaction foundation has been added to the Supabase project:
+- Rider pickup QR scan RPC: `public.scan_pickup_parcel`.
+- Merchant/shop handover confirmation RPC: `public.confirm_shop_pickup_handover`.
+- A parcel's custody changes from merchant to the assigned pickup rider only after both confirmations succeed.
+- Handover confirmation rows are protected by RLS and cannot be written directly by authenticated clients.
+- Custody journal direct INSERT/UPDATE/DELETE is revoked from authenticated clients; custody writes are routed through validated RPC code.
+- Scan and shop-confirmation requests use separate idempotency keys; retry lookup remains available after later manifest status changes.
+- Actor roles are derived from trusted membership tables; unauthenticated or unrecognized actors fail closed.
+
+Verification completed:
+- Migration history includes the pickup handover transaction, read-policy consolidation, fail-closed role validation, and retry-idempotency hardening.
+- Public RPCs are executable by authenticated users and not by anon.
+- Internal actor-role and finalization helpers are not directly executable by authenticated users.
+- Authenticated clients cannot directly insert custody events or handover rows.
+- Unauthenticated RPC and actor-helper guard checks passed.
+- Supabase linter currently reports 17 pre-existing performance warnings about multiple permissive RLS policies on other operational tables; the new handover table uses one consolidated SELECT policy.
+
+Still incomplete in Phase 1:
+- Real-account end-to-end tests for rider and merchant identities (no pilot identities have been provisioned).
+- Missing / extra / damaged / wrong-parcel reporting RPC.
+- Sorting-centre receipt and sorting-to-delivery-rider custody transactions.
+- Delivery outcome and proof-of-delivery custody transactions.
+- Full concurrency, rollback, cross-tenant, and retry integration tests.
+- Frontend scan and confirmation workflows.
+
+Do not mark Phase 1 complete or onboard live users until the remaining items and real-role tests pass.
+
 ## Current implementation status
 
 Implemented and applied to the separate `mandalay-delivery` Supabase project:
