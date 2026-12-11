@@ -332,7 +332,7 @@ begin
   if p_idempotency_key is null or length(btrim(p_idempotency_key)) not between 8 and 128 then
     raise exception 'A valid idempotency key (8-128 chars) is required';
   end if;
-  if p_scan_method not in ('qr','barcode','manual') then
+  if p_scan_method is null or p_scan_method not in ('qr','barcode','manual') then
     raise exception 'Unsupported scan method';
   end if;
   if (p_latitude is null) <> (p_longitude is null)
@@ -383,6 +383,12 @@ begin
   if v_order.merchant_id is null or v_order.merchant_id<>v_stop.merchant_id then
     raise exception 'Parcel merchant does not match this manifest stop';
   end if;
+  if not exists (
+    select 1 from public.merchant_accounts ma
+    where ma.id=v_order.merchant_id and ma.business_id=v_order.business_id and ma.status='active'
+  ) then
+    raise exception 'Merchant account is not active';
+  end if;
 
   select * into v_h
   from public.parcel_handover_confirmations
@@ -422,11 +428,6 @@ begin
   where id=v_item.id;
 
   if not found then raise exception 'Unable to record parcel scan'; end if;
-
-  if not found then
-    -- Defensive branch; row existence is checked above.
-    raise exception 'Manifest item update failed';
-  end if;
 
   if v_h.id is null then
     insert into public.parcel_handover_confirmations (
@@ -510,6 +511,16 @@ begin
   where id=p_manifest_id
   for update;
   if not found then raise exception 'Pickup manifest not found'; end if;
+
+  if v_manifest.status not in ('assigned','in_progress') then
+    raise exception 'Manifest is not open for shop confirmation';
+  end if;
+  if not exists (
+    select 1 from public.rider_profiles rp
+    where rp.id=v_manifest.rider_profile_id and rp.business_id=v_manifest.business_id and rp.status='active'
+  ) then
+    raise exception 'Assigned pickup rider is not active';
+  end if;
 
   select * into v_item
   from public.pickup_manifest_items
