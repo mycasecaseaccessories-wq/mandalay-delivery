@@ -1,6 +1,43 @@
 -- Least-privilege operator, merchant, rider and sorting access foundation.
 begin;
 
+-- Idempotent policy reset so this migration can be replayed safely.
+drop policy if exists rider_profiles_operator_manage on public.rider_profiles;
+drop policy if exists rider_profiles_self_read on public.rider_profiles;
+drop policy if exists merchant_accounts_operator_manage on public.merchant_accounts;
+drop policy if exists merchant_accounts_self_read on public.merchant_accounts;
+drop policy if exists merchant_users_operator_manage on public.merchant_users;
+drop policy if exists merchant_users_self_read on public.merchant_users;
+drop policy if exists merchant_pickup_requests_operator_manage on public.merchant_pickup_requests;
+drop policy if exists merchant_pickup_requests_merchant_read on public.merchant_pickup_requests;
+drop policy if exists merchant_pickup_requests_merchant_create on public.merchant_pickup_requests;
+drop policy if exists pickup_manifests_operator_manage on public.pickup_manifests;
+drop policy if exists pickup_manifests_assigned_rider_read on public.pickup_manifests;
+drop policy if exists pickup_manifest_stops_operator_manage on public.pickup_manifest_stops;
+drop policy if exists pickup_manifest_stops_assigned_rider_read on public.pickup_manifest_stops;
+drop policy if exists pickup_manifest_items_operator_manage on public.pickup_manifest_items;
+drop policy if exists pickup_manifest_items_assigned_rider_read on public.pickup_manifest_items;
+drop policy if exists pickup_discrepancies_operator_manage on public.pickup_discrepancies;
+drop policy if exists pickup_discrepancies_assigned_rider_read on public.pickup_discrepancies;
+drop policy if exists pickup_discrepancies_assigned_rider_report on public.pickup_discrepancies;
+drop policy if exists delivery_orders_operator_manage on public.delivery_orders;
+drop policy if exists delivery_orders_merchant_read on public.delivery_orders;
+drop policy if exists delivery_orders_merchant_create on public.delivery_orders;
+drop policy if exists delivery_orders_assigned_rider_read on public.delivery_orders;
+drop policy if exists delivery_orders_sorting_read on public.delivery_orders;
+drop policy if exists delivery_routes_operator_manage on public.delivery_routes;
+drop policy if exists delivery_routes_assigned_rider_read on public.delivery_routes;
+drop policy if exists route_stops_operator_manage on public.route_stops;
+drop policy if exists route_stops_assigned_rider_read on public.route_stops;
+drop policy if exists route_assignments_operator_manage on public.route_order_assignments;
+drop policy if exists route_assignments_assigned_rider_read on public.route_order_assignments;
+drop policy if exists parcel_custody_events_operator_read on public.parcel_custody_events;
+drop policy if exists parcel_custody_events_merchant_read on public.parcel_custody_events;
+drop policy if exists parcel_custody_events_rider_read on public.parcel_custody_events;
+drop policy if exists parcel_custody_events_sorting_read on public.parcel_custody_events;
+drop policy if exists parcel_custody_events_operator_insert on public.parcel_custody_events;
+drop policy if exists parcel_custody_events_assigned_rider_insert on public.parcel_custody_events;
+
 alter table public.business_members drop constraint if exists business_members_role_check;
 alter table public.business_members add constraint business_members_role_check
   check (role in ('owner','admin','dispatcher','rider','sorting_staff'));
