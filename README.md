@@ -34,6 +34,8 @@ The complete merged scope and phase-by-phase acceptance criteria are maintained 
 Pickup handover transaction foundation has been added to the Supabase project:
 - Rider pickup QR scan RPC: `public.scan_pickup_parcel`.
 - Merchant/shop handover confirmation RPC: `public.confirm_shop_pickup_handover`.
+- Rider discrepancy reporting RPC: `public.report_pickup_discrepancy` for missing, extra, damaged, and wrong parcels.
+- Custody transition RPC: `public.record_parcel_custody_transition` for sorting receipt/completion, sorting-to-rider handover offer and rider acceptance, out-for-delivery, delivered, failed, return-to-sorting, return-to-merchant, and custody disputes.
 - A parcel's custody changes from merchant to the assigned pickup rider only after both confirmations succeed.
 - Handover confirmation rows are protected by RLS and cannot be written directly by authenticated clients.
 - Custody journal direct INSERT/UPDATE/DELETE is revoked from authenticated clients; custody writes are routed through validated RPC code.
@@ -50,9 +52,9 @@ Verification completed:
 
 Still incomplete in Phase 1:
 - Real-account end-to-end tests for rider and merchant identities (no pilot identities have been provisioned).
-- Missing / extra / damaged / wrong-parcel reporting RPC.
-- Sorting-centre receipt and sorting-to-delivery-rider custody transactions.
-- Delivery outcome and proof-of-delivery custody transactions.
+- Real-account end-to-end tests for missing / extra / damaged / wrong-parcel reporting.
+- Real-account end-to-end tests for sorting-centre receipt and sorting-to-delivery-rider custody transactions.
+- Real-account end-to-end tests for delivery outcome and proof-of-delivery custody transactions.
 - Full concurrency, rollback, cross-tenant, and retry integration tests.
 - Frontend scan and confirmation workflows.
 
