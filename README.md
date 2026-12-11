@@ -32,7 +32,7 @@ The complete merged scope and phase-by-phase acceptance criteria are maintained 
 ## Phase 1 implementation progress
 
 Pickup handover transaction foundation has been added to the Supabase project:
-- Rider pickup QR scan RPC: `public.scan_pickup_parcel`.
+- Manifest-scoped QR token resolution and rider scan RPC: `public.scan_pickup_qr` (with `public.scan_pickup_parcel` as the validated internal order-ID entry point).
 - Merchant/shop handover confirmation RPC: `public.confirm_shop_pickup_handover`.
 - Rider discrepancy reporting RPC: `public.report_pickup_discrepancy` for missing, extra, damaged, and wrong parcels.
 - Custody transition RPC: `public.record_parcel_custody_transition` for sorting receipt/completion, sorting-to-rider handover offer and rider acceptance, out-for-delivery, delivered, failed, return-to-sorting, return-to-merchant, and custody disputes.
