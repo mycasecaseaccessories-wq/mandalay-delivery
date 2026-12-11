@@ -27,7 +27,16 @@ A multi-tenant, city-wide delivery platform for Mandalay, Myanmar.
 
 ## Current implementation status
 
-The Supabase database foundation exists in the separate `mandalay-delivery` project. The next implementation slice adds merchant/rider identities, pickup manifests, and append-only parcel custody events. UI applications and production deployment are not yet complete.
+Implemented and applied to the separate `mandalay-delivery` Supabase project:
+- Merchant accounts and merchant-user memberships.
+- Individual rider profiles and route-to-rider assignment field.
+- Multi-shop pickup requests, manifests, stops, manifest items, and discrepancy records.
+- Tenant-consistent foreign keys across manifests, stops, orders, and custody records.
+- Append-only parcel custody journal with actor identity, holder transition, scan method, GPS/proof fields, idempotency key, and server-recorded timestamp.
+- `parcel_current_custody` security-invoker view to derive the latest known holder.
+- Initial operator, merchant-self, and assigned-rider RLS policies.
+
+Not yet complete: frontend applications, invitation/auth onboarding, rider scan/manifest transition RPCs, full sorting workflows, financial settlement, automated tests with real role accounts, and production deployment. Do not onboard live merchant/rider accounts until the remaining access-control and workflow tests pass.
 
 ## Pilot acceptance criteria
 
