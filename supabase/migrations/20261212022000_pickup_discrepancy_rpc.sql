@@ -46,7 +46,7 @@ begin
   if p_idempotency_key is null or length(btrim(p_idempotency_key)) not between 8 and 128 then
     raise exception 'A valid idempotency key (8-128 chars) is required';
   end if;
-  if p_discrepancy_type not in ('missing','extra','damaged','wrong_parcel') then
+  if p_discrepancy_type is null or p_discrepancy_type not in ('missing','extra','damaged','wrong_parcel') then
     raise exception 'Unsupported pickup discrepancy type';
   end if;
   if v_reference is null then
