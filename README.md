@@ -29,6 +29,10 @@ A multi-tenant, city-wide delivery platform for Mandalay, Myanmar.
 
 The complete merged scope and phase-by-phase acceptance criteria are maintained in [docs/roadmap/master-development-roadmap.md](docs/roadmap/master-development-roadmap.md). This is the single source of truth for the full platform scope.
 
+## Phase 1 API contract
+
+See [Phase 1 Custody RPC Contract](docs/workflows/phase1-custody-rpc.md) for the current authenticated RPC arguments, state transitions, idempotency rules, and client integration requirements.
+
 ## Phase 1 implementation progress
 
 Pickup handover transaction foundation has been added to the Supabase project:
