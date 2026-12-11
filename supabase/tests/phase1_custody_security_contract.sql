@@ -9,6 +9,7 @@ begin
   end if;
 
   if has_function_privilege('anon','public.scan_pickup_parcel(uuid,uuid,text,text,double precision,double precision)','EXECUTE')
+     or has_function_privilege('anon','public.scan_pickup_qr(uuid,uuid,text,text,double precision,double precision)','EXECUTE')
      or has_function_privilege('anon','public.confirm_shop_pickup_handover(uuid,uuid,text,boolean,text)','EXECUTE')
      or has_function_privilege('anon','public.report_pickup_discrepancy(uuid,text,text,text,text,uuid)','EXECUTE')
      or has_function_privilege('anon','public.record_parcel_custody_transition(uuid,text,text,uuid,text,double precision,double precision,text,text)','EXECUTE') then
@@ -40,6 +41,12 @@ begin
   end;
 
   begin
+    perform public.scan_pickup_qr(gen_random_uuid(),gen_random_uuid(),'test-qr-guard-001','qr',null,null);
+  exception when others then
+    if sqlerrm='Authentication required' then v_blocked:=v_blocked+1; else raise; end if;
+  end;
+
+  begin
     perform public.confirm_shop_pickup_handover(gen_random_uuid(),gen_random_uuid(),'test-shop-guard-001',true,null);
   exception when others then
     if sqlerrm='Authentication required' then v_blocked:=v_blocked+1; else raise; end if;
@@ -57,8 +64,8 @@ begin
     if sqlerrm='Authentication required' then v_blocked:=v_blocked+1; else raise; end if;
   end;
 
-  if v_blocked<>4 then
-    raise exception 'Expected all 4 custody RPCs to reject unauthenticated calls; blocked %',v_blocked;
+  if v_blocked<>5 then
+    raise exception 'Expected all 5 custody RPCs to reject unauthenticated calls; blocked %',v_blocked;
   end if;
 end;
 $$;
