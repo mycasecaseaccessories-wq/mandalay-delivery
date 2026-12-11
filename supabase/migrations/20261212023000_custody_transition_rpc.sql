@@ -69,7 +69,8 @@ begin
   if v_event_id is not null then
     if not exists (
       select 1 from public.parcel_custody_events e
-      where e.id=v_event_id and e.order_id=p_order_id and e.actor_user_id=v_uid
+      where e.id=v_event_id and e.order_id=p_order_id
+        and e.actor_user_id=v_uid and e.event_type=p_event_type
     ) then
       raise exception 'Idempotency key was already used for a different operation';
     end if;
