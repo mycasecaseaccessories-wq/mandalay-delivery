@@ -667,8 +667,6 @@ revoke all on function private.finalize_pickup_handover(uuid) from public,anon;
 revoke all on function private.scan_pickup_parcel(uuid,uuid,text,text,double precision,double precision) from public,anon;
 revoke all on function private.confirm_shop_pickup_handover(uuid,uuid,text,boolean,text) from public,anon;
 grant usage on schema private to authenticated;
-grant execute on function private.phase1_actor_role(uuid,uuid) to authenticated;
-grant execute on function private.finalize_pickup_handover(uuid) to authenticated;
 grant execute on function private.scan_pickup_parcel(uuid,uuid,text,text,double precision,double precision) to authenticated;
 grant execute on function private.confirm_shop_pickup_handover(uuid,uuid,text,boolean,text) to authenticated;
 
