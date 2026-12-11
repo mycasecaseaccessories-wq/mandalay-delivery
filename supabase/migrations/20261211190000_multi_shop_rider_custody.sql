@@ -281,7 +281,7 @@ create policy parcel_custody_events_actor_insert
     and private.is_business_member(business_id)
     and exists (
       select 1 from public.delivery_orders o
-      where o.id = order_id and o.business_id = business_id
+      where o.id = parcel_custody_events.order_id and o.business_id = parcel_custody_events.business_id
     )
   );
 
