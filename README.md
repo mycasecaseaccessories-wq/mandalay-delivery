@@ -25,6 +25,10 @@ A multi-tenant, city-wide delivery platform for Mandalay, Myanmar.
 - `supabase/migrations/` — database migrations
 - `docs/` — architecture, workflows, security, and operations
 
+## Unified development roadmap
+
+The complete merged scope and phase-by-phase acceptance criteria are maintained in [docs/roadmap/master-development-roadmap.md](docs/roadmap/master-development-roadmap.md). This is the single source of truth for the full platform scope.
+
 ## Current implementation status
 
 Implemented and applied to the separate `mandalay-delivery` Supabase project:
